@@ -1,0 +1,92 @@
+name: Atualizar SiSU e publicar site
+
+on:
+  schedule:
+    # Todo dia de janeiro, 06:17 e 18:17 (horário de Brasília). Fora do período de
+    # inscrições o coletor detecta que a API ainda mostra a edição anterior e não grava nada.
+    - cron: "17 9 * 1 *"
+    - cron: "17 21 * 1 *"
+  workflow_dispatch:
+    inputs:
+      ano:
+        description: "Edição do SiSU (vazio = ano atual)"
+        required: false
+      modo:
+        description: "parcial (diário) ou final (após o resultado)"
+        type: choice
+        options: [parcial, final]
+        default: parcial
+      coletar:
+        description: "Coletar da API do SiSU antes de publicar?"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ["site/**", "coletor/**", "dados/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sisu
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.coletar)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Coletar da API do SiSU
+        run: |
+          ANO="${{ inputs.ano }}"
+          python coletor/coletar.py --modo "${{ inputs.modo || 'parcial' }}" ${ANO:+--ano $ANO}
+
+      - name: Gerar dados do site
+        run: python coletor/gerar_site.py
+
+      - name: Guardar respostas brutas da API (para depuração)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sisu-bruto-${{ github.run_id }}
+          path: dados/bruto/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Commit dos dados
+        run: |
+          git config user.name "sisu-bot"
+          git config user.email "sisu-bot@users.noreply.github.com"
+          git add dados/normalizado dados/parcial site/data
+          if git diff --cached --quiet; then
+            echo "Sem dados novos."
+          else
+            git commit -m "Dados SiSU atualizados em $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
+            for i in 1 2 3 4; do git pull --rebase && git push && break; sleep $((i * 5)); done
+          fi
+
+  publicar:
+    needs: coletar
+    if: always() && needs.coletar.result != 'failure' && needs.coletar.result != 'cancelled'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Nota no SiSU</title>
+  <meta name="description" content="Compare sua média do Enem com as notas de corte do SiSU de todos os cursos, nos últimos anos e com as parciais diárias.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap">
+      <h1>Minha Nota no SiSU</h1>
+      <p class="sub">Lance suas notas do Enem e compare com as notas de corte de todos os cursos.</p>
+      <p id="status-dados" class="status-dados">Carregando dados…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="painel" aria-labelledby="t-notas">
+      <h2 id="t-notas">Suas notas do Enem</h2>
+      <form id="form-notas" class="notas" autocomplete="off">
+        <label>Linguagens<input type="number" name="lc" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+        <label>Humanas<input type="number" name="ch" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+        <label>Natureza<input type="number" name="cn" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+        <label>Matemática<input type="number" name="mt" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+        <label>Redação<input type="number" name="red" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+      </form>
+      <p class="dica">A média é calculada com os <strong>pesos de cada curso</strong>, como o SiSU faz. Suas notas ficam salvas só neste navegador.</p>
+    </section>
+
+    <section class="painel filtros" aria-label="Filtros">
+      <label class="largo">Modalidade de concorrência
+        <select id="f-cat"></select>
+      </label>
+      <label class="largo">Buscar curso, universidade ou cidade
+        <input id="f-busca" type="search" placeholder="ex.: medicina, UFMG, Recife">
+      </label>
+      <label>Estado<select id="f-uf"><option value="">Todos</option></select></label>
+      <label>Grau<select id="f-grau"><option value="">Todos</option></select></label>
+      <label>Turno<select id="f-turno"><option value="">Todos</option></select></label>
+      <label>Ordenar por
+        <select id="f-ordem">
+          <option value="folga">Mais próximos da minha nota</option>
+          <option value="corte-desc">Maior nota de corte</option>
+          <option value="corte-asc">Menor nota de corte</option>
+          <option value="nome">Curso (A–Z)</option>
+        </select>
+      </label>
+      <label class="check"><input id="f-passa" type="checkbox"> Só cursos onde minha nota passa</label>
+    </section>
+
+    <section aria-live="polite">
+      <div id="resumo" class="resumo"></div>
+      <div id="legenda" class="legenda"></div>
+      <ol id="lista" class="lista"></ol>
+      <button id="mais" class="mais" hidden>Mostrar mais cursos</button>
+    </section>
+  </main>
+
+  <dialog id="detalhe" class="detalhe">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div id="detalhe-corpo"></div>
+  </dialog>
+
+  <footer class="wrap rodape">
+    <p>As notas de corte parciais mudam durante as inscrições e servem apenas como referência. Confirme sempre no
+      <a href="https://sisu.mec.gov.br" rel="noopener">site oficial do SiSU</a>. Dados de anos anteriores coletados da API pública do SiSU
+      (2024–2025 via <a href="https://github.com/maiakanegae/sisu-data" rel="noopener">maiakanegae/sisu-data</a>, licença MIT).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
