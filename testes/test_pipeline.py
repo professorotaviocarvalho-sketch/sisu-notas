@@ -101,7 +101,11 @@ class TestPipelineComApiFalsa(unittest.TestCase):
         self.subir(2026, 0)
         out = self.rodar("coletor/coletar.py", "--ano", "2027", "--modo", "parcial")
         self.assertIn("Nada gravado", out)  # proteção: não confunde 2026 com 2027
-        self.rodar("coletor/coletar.py", "--ano", "2026", "--modo", "final")
+        # A API falsa serve poucas instituições: sem --forcar, a coleta "final" é recusada.
+        out = self.rodar("coletor/coletar.py", "--ano", "2026", "--modo", "final")
+        self.assertIn("devolveu só", out)
+        self.assertFalse((self.tmp / "dados/normalizado/2026.json.gz").exists())
+        self.rodar("coletor/coletar.py", "--ano", "2026", "--modo", "final", "--forcar")
         self.assertTrue((self.tmp / "dados/normalizado/2026.json.gz").exists())
 
         # 2) Janeiro/2027: três dias de notas parciais.

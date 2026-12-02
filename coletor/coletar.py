@@ -150,12 +150,31 @@ def main() -> int:
 
     ano_api, com_corte = ano_das_notas(ofertas)
     print(f"Ano das notas na API: {ano_api}; modalidades com nota de corte: {com_corte}")
+    # Diagnóstico: ajuda a entender o que a API está mostrando (sai no log do Actions).
+    datas = collections.Counter(m["dt"][:10] for o in ofertas for m in o["mods"] if m["dt"])
+    print(f"Datas das notas de corte (mais comuns): {datas.most_common(8)}")
+    por_ies = collections.Counter(o["sg"] for o in ofertas)
+    print(f"Instituições ({len(por_ies)}): {sorted(por_ies.items())}")
     if ano_api != args.ano and not args.forcar:
         print(
             f"A API ainda mostra a edição {ano_api}, não {args.ano}. Nada gravado "
             "(use --forcar se tiver certeza)."
         )
         return 0
+
+    if args.modo == "final" and not args.forcar:
+        anteriores = sorted(p for p in NORMALIZADO.glob("*.json.gz") if p.name != f"{args.ano}.json.gz")
+        if anteriores:
+            from sisu.armazenamento import ler_json_gz
+
+            n_ant = len(ler_json_gz(anteriores[-1])["ofertas"])
+            if len(ofertas) < 0.5 * n_ant:
+                print(
+                    f"A API devolveu só {len(ofertas)} ofertas (o ano anterior tem {n_ant}). "
+                    "Provavelmente a edição não está mais completa na API. Nada gravado "
+                    "(use --forcar para gravar mesmo assim)."
+                )
+                return 0
 
     payload = {
         "ano": args.ano,

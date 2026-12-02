@@ -20,6 +20,10 @@ on:
         description: "Coletar da API do SiSU antes de publicar?"
         type: boolean
         default: true
+      forcar:
+        description: "Gravar mesmo se a API parecer incompleta ou de outro ano"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["site/**", "coletor/**", "dados/**"]
@@ -47,7 +51,8 @@ jobs:
       - name: Coletar da API do SiSU
         run: |
           ANO="${{ inputs.ano }}"
-          python coletor/coletar.py --modo "${{ inputs.modo || 'parcial' }}" ${ANO:+--ano $ANO}
+          FORCAR="${{ inputs.forcar && '--forcar' || '' }}"
+          python coletor/coletar.py --modo "${{ inputs.modo || 'parcial' }}" ${ANO:+--ano $ANO} $FORCAR
 
       - name: Gerar dados do site
         run: python coletor/gerar_site.py
@@ -65,7 +70,7 @@ jobs:
         run: |
           git config user.name "sisu-bot"
           git config user.email "sisu-bot@users.noreply.github.com"
-          git add dados/normalizado dados/parcial site/data
+          git add -A -- dados site/data  # dados/bruto fica de fora (.gitignore)
           if git diff --cached --quiet; then
             echo "Sem dados novos."
           else
