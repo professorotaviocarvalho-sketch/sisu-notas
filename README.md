@@ -1,8 +1,15 @@
 # Minha Nota no SiSU
 
-O aluno digita as 5 notas do Enem e vê, para **todos os cursos do SiSU**, a própria média
-(calculada com os pesos de cada curso) comparada com a nota de corte dos **últimos 3 anos** e
-com a **nota de corte parcial do SiSU em andamento**, atualizada todo dia.
+O aluno digita as notas do Enem e vê, para **todos os cursos do SiSU**, a própria média
+(calculada com os pesos de cada curso) comparada com as notas de corte das edições anteriores
+do SiSU (2024, 2025 e 2026; por padrão 2025 e 2026 aparecem marcadas) e com a **nota de corte
+parcial do SiSU em andamento**, atualizada todo dia.
+
+**Três edições do Enem:** desde o SiSU 2026 o candidato concorre com a melhor média ponderada
+entre as três últimas edições do Enem (sem misturar notas de anos diferentes; no empate vale a
+mais recente; não valem notas de treineiro). O site pede as notas das três edições aceitas no
+próximo SiSU (para o SiSU 2027: Enem 2024, 2025 e 2026) e, em cada curso, usa a melhor média
+entre as edições que atendem às notas mínimas daquele curso.
 
 - Site estático (HTML + JS puro, sem servidor nem banco de dados). Pode ser hospedado de graça no GitHub Pages.
 - Coletor em Python (só biblioteca padrão), rodado todo dia pelo GitHub Actions durante janeiro.
@@ -31,11 +38,13 @@ Cuidados:
 ```
 coletor/
   coletar.py                 # API do SiSU -> dados/parcial/{ano}/{dia}.json.gz ou dados/normalizado/{ano}.json.gz
-  importar_csv_historico.py  # CSVs históricos -> dados/normalizado/
+  importar_csv_historico.py  # CSVs históricos (formato sisu-data) -> dados/normalizado/
+  importar_csv_mec.py        # CSV de notas de corte no formato do MEC -> dados/normalizado/
   gerar_site.py              # dados/ -> site/data/cursos.json e serie.json
   sisu/                      # cliente da API, normalização, leitura/escrita
 dados/
   historico_csv/             # 2024 e 2025 (github.com/maiakanegae/sisu-data, licença MIT)
+                             # 2026: CSV de notas de corte do MEC (via github.com/gabrielhenriquekkj/ingressouniteste)
   normalizado/               # um arquivo por ano com as notas finais
   parcial/2027/              # um arquivo por dia de inscrição
 site/                        # o site (index.html, app.js, styles.css, data/)
@@ -54,9 +63,9 @@ testes/                      # testes + servidor que imita a API do SiSU
 
 | Quando | O que fazer |
 |---|---|
-| **Agora (dezembro/2026)** | Rodar o workflow manualmente com `ano = 2026`, `modo = final`. Isso guarda as notas do SiSU 2026 **enquanto a API ainda as exibe** — hoje o projeto só tem 2024 e 2025. Se o coletor disser que a API não mostra mais 2026, veja "Riscos". |
+| **18/01/2027** | Saem as notas do Enem 2026: os alunos já podem preenchê-las no site. |
 | **Janeiro/2027 (inscrições a partir de ~25/01)** | Automático: roda 2x por dia, de 1º/01 a 10/02. Antes de abrir o SiSU 2027 ele percebe que a API ainda mostra 2026 e não grava nada. Durante as inscrições grava um arquivo por dia e o site mostra a parcial + gráfico de evolução. |
-| **Após o resultado da chamada regular** | Rodar manualmente com `ano = 2027`, `modo = final`. A partir daí o site compara 2025, 2026 e 2027. |
+| **Após o resultado da chamada regular** | Rodar manualmente com `ano = 2027`, `modo = final`. A partir daí o site oferece 2025, 2026 e 2027 para comparação (ajuste `--anos` em `gerar_site.py` para manter mais anos). |
 
 Para testar localmente:
 
@@ -73,3 +82,9 @@ cd site && python3 -m http.server 8000         # abre http://localhost:8000
 - **Nota de corte parcial não é garantia**: ela muda até o último dia de inscrição. O site avisa isso no rodapé.
 - **Bônus regionais** (`qt_bonus_perc`) são aplicados à média quando a modalidade os tem, mas regras específicas de cada instituição (ex.: bônus só para quem estudou na região) não são verificadas.
 - Os dados de 2024 e 2025 correspondem à nota de corte do fim das inscrições (coletada da mesma API).
+- **SiSU 2026:** o arquivo do MEC traz as notas de corte de todas as modalidades, mas **não traz
+  os pesos nem as notas mínimas**. Eles foram copiados do mesmo curso em 2025 (87% dos cursos);
+  os demais usam peso 1 em todas as provas. O site avisa isso nos detalhes de cada curso. Em
+  dezembro/2026 a API do SiSU já não exibia a edição 2026 completa (só 532 ofertas).
+- Para importar um arquivo do MEC no mesmo formato (ex.: o SiSU 2027 final):
+  `python3 coletor/importar_csv_mec.py ARQUIVO.csv 2027`.

@@ -6,7 +6,7 @@ Layout de cada linha do grades.csv (separador ';'):
   10-14 pesos (cn, ch, l, m, r), 15-19 mínimos (cn, ch, l, m, r), 20 média mínima,
   21+ blocos de 5: modalidade, vagas, nota de corte, bônus %, data da nota de corte
 
-Uso: python coletor/importar_csv_historico.py dados/historico_csv/grades_2025.csv 2025
+Uso: python coletor/importar_csv_historico.py dados/historico_csv/grades_2025.csv.gz 2025
 """
 from __future__ import annotations
 
@@ -49,7 +49,10 @@ def main() -> None:
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     caminho, ano = Path(sys.argv[1]), int(sys.argv[2])
-    with open(caminho, encoding="utf-8") as f:
+    import gzip
+
+    abrir = gzip.open if caminho.suffix == ".gz" else open
+    with abrir(caminho, "rt", encoding="utf-8") as f:
         ofertas = [linha_para_oferta(row) for row in csv.reader(f, delimiter=";") if row]
     payload = {
         "ano": ano,

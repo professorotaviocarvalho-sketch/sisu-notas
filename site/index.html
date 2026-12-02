@@ -19,17 +19,13 @@
   <main class="wrap">
     <section class="painel" aria-labelledby="t-notas">
       <h2 id="t-notas">Suas notas do Enem</h2>
-      <form id="form-notas" class="notas" autocomplete="off">
-        <label>Linguagens<input type="number" name="lc" min="0" max="1000" step="0.1" inputmode="decimal"></label>
-        <label>Humanas<input type="number" name="ch" min="0" max="1000" step="0.1" inputmode="decimal"></label>
-        <label>Natureza<input type="number" name="cn" min="0" max="1000" step="0.1" inputmode="decimal"></label>
-        <label>Matemática<input type="number" name="mt" min="0" max="1000" step="0.1" inputmode="decimal"></label>
-        <label>Redação<input type="number" name="red" min="0" max="1000" step="0.1" inputmode="decimal"></label>
-      </form>
-      <p class="dica">A média é calculada com os <strong>pesos de cada curso</strong>, como o SiSU faz. Suas notas ficam salvas só neste navegador.</p>
+      <p id="t-notas-sub" class="dica topo-dica"></p>
+      <form id="form-notas" class="notas" autocomplete="off"></form>
+      <p class="dica">A média de cada curso é calculada com os <strong>pesos daquele curso</strong>. Suas notas ficam salvas só neste navegador.</p>
     </section>
 
     <section class="painel filtros" aria-label="Filtros">
+      <fieldset id="f-anos" class="anos-sel"><legend>Comparar com as notas de corte do</legend></fieldset>
       <label class="largo">Modalidade de concorrência
         <select id="f-cat"></select>
       </label>
@@ -66,7 +62,7 @@
   <footer class="wrap rodape">
     <p>As notas de corte parciais mudam durante as inscrições e servem apenas como referência. Confirme sempre no
       <a href="https://sisu.mec.gov.br" rel="noopener">site oficial do SiSU</a>. Dados de anos anteriores coletados da API pública do SiSU
-      (2024–2025 via <a href="https://github.com/maiakanegae/sisu-data" rel="noopener">maiakanegae/sisu-data</a>, licença MIT). <a href="https://github.com/professorotaviocarvalho-sketch/sisu-notas" rel="noopener">Código-fonte</a>.</p>
+      (2024–2025 via <a href="https://github.com/maiakanegae/sisu-data" rel="noopener">maiakanegae/sisu-data</a>, licença MIT; 2026 a partir do arquivo de notas de corte do MEC, sem os pesos, que foram copiados de 2025). <a href="https://github.com/professorotaviocarvalho-sketch/sisu-notas" rel="noopener">Código-fonte</a>.</p>
   </footer>
 
   <script src="app.js"></script>

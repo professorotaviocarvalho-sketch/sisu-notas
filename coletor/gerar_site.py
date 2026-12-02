@@ -43,7 +43,7 @@ def resumo_ano(o: dict) -> dict:
             k[m["cat"]] = item
         else:
             outras.append([idx_nome(m["nome"]), *item])
-    return {
+    r = {
         "co": o["co"],
         "v": o["vagas"],
         "p": [r2(x) for x in o["pesos"]],
@@ -52,6 +52,9 @@ def resumo_ano(o: dict) -> dict:
         "k": k,
         "o": outras,
     }
+    if "pesos_de" in o:  # pesos copiados de outro ano (int) ou estimados (0)
+        r["pe"] = o["pesos_de"] or 0
+    return r
 
 
 def carregar_anos(n_anos: int):

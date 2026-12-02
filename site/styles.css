@@ -61,8 +61,22 @@ input, select {
 }
 input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.notas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.notas input { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.notas { display: grid; gap: 8px; }
+.notas-cab, .ed-linha { display: grid; grid-template-columns: 130px repeat(5, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.notas-cab { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.notas-cab .curto { display: none; }
+.ed-rot { font-weight: 600; font-size: 0.95rem; }
+.ed-rot small { display: block; font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+.notas input { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.notas input::placeholder { color: var(--line); }
+.topo-dica { margin: -4px 0 16px; }
+.anos-sel { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.anos-sel legend { float: left; margin-right: 4px; font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.chip { flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--text); font-size: 0.9rem; cursor: pointer; }
+.chip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.chip input { width: auto; margin: 0; accent-color: var(--accent); }
+.media small { display: block; }
+.nota { font-size: 0.8rem; color: var(--warn); margin: 6px 0 0; }
 .dica { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); }
 
 .filtros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; }
@@ -122,8 +136,13 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 .rodape { color: var(--muted); font-size: 0.8rem; padding-top: 12px; padding-bottom: 32px; }
 
 @media (max-width: 760px) {
-  .notas { grid-template-columns: repeat(2, 1fr); }
-  .notas label:last-child { grid-column: span 2; }
+  .notas-cab, .ed-linha { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .notas-cab > span:first-child { display: none; }
+  .notas-cab .longo { display: none; }
+  .notas-cab .curto { display: inline; }
+  .ed-rot { grid-column: 1 / -1; margin-top: 4px; }
+  .ed-rot small { display: inline; margin-left: 6px; }
+  .notas input { font-size: 1rem; padding: 8px 6px; }
   .filtros { grid-template-columns: 1fr 1fr; }
   .filtros .largo, .filtros .check { grid-column: 1 / -1; }
   .anos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
