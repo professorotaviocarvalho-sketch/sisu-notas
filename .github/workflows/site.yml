@@ -2,10 +2,13 @@ name: Atualizar SiSU e publicar site
 
 on:
   schedule:
-    # Todo dia de janeiro, 06:17 e 18:17 (horário de Brasília). Fora do período de
+    # Todo dia de janeiro e de 1 a 10 de fevereiro, 06:17 e 18:17 (horário de Brasília). Fora do período de
     # inscrições o coletor detecta que a API ainda mostra a edição anterior e não grava nada.
     - cron: "17 9 * 1 *"
     - cron: "17 21 * 1 *"
+    # Inscrições podem avançar sobre o começo de fevereiro (ex.: abertura em 25/01).
+    - cron: "17 9 1-10 2 *"
+    - cron: "17 21 1-10 2 *"
   workflow_dispatch:
     inputs:
       ano:

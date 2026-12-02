@@ -55,7 +55,7 @@ testes/                      # testes + servidor que imita a API do SiSU
 | Quando | O que fazer |
 |---|---|
 | **Agora (dezembro/2026)** | Rodar o workflow manualmente com `ano = 2026`, `modo = final`. Isso guarda as notas do SiSU 2026 **enquanto a API ainda as exibe** — hoje o projeto só tem 2024 e 2025. Se o coletor disser que a API não mostra mais 2026, veja "Riscos". |
-| **Janeiro/2027** | Automático: roda 2x por dia. Antes de abrir o SiSU 2027 ele percebe que a API ainda mostra 2026 e não grava nada. Durante as inscrições grava um arquivo por dia e o site mostra a parcial + gráfico de evolução. |
+| **Janeiro/2027 (inscrições a partir de ~25/01)** | Automático: roda 2x por dia, de 1º/01 a 10/02. Antes de abrir o SiSU 2027 ele percebe que a API ainda mostra 2026 e não grava nada. Durante as inscrições grava um arquivo por dia e o site mostra a parcial + gráfico de evolução. |
 | **Após o resultado da chamada regular** | Rodar manualmente com `ano = 2027`, `modo = final`. A partir daí o site compara 2025, 2026 e 2027. |
 
 Para testar localmente:
