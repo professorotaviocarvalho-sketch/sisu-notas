@@ -3,16 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minha Nota no SiSU</title>
-  <meta name="description" content="Compare sua média do Enem com as notas de corte do SiSU de todos os cursos, nos últimos anos e com as parciais diárias.">
+  <title>Minha Nota no SiSU | Prof. Otávio Carvalho</title>
+  <meta name="description" content="Ferramenta gratuita do Prof. Otávio Carvalho (Mentoria Acelera ENEM): compare sua média do Enem com as notas de corte do SiSU de todos os cursos, nos últimos anos e com as parciais diárias.">
+  <meta name="author" content="Prof. Otávio Carvalho — Mentoria Acelera ENEM">
+  <meta name="theme-color" content="#0E1A2B">
+  <meta property="og:title" content="Minha Nota no SiSU | Prof. Otávio Carvalho">
+  <meta property="og:description" content="Compare sua média do Enem com as notas de corte de todos os cursos do SiSU.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1A2B'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23F28A2E'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topo">
     <div class="wrap">
-      <h1>Minha Nota no SiSU</h1>
-      <p class="sub">Lance suas notas do Enem e compare com as notas de corte de todos os cursos.</p>
-      <p id="status-dados" class="status-dados">Carregando dados…</p>
+      <div class="barra">
+        <a class="logo" href="https://professorotavio.com.br/mntaceleraenem/" aria-label="Mentoria Acelera ENEM">
+          <small>MENTORIA</small><b>ACELERA</b><small>ENEM</small>
+        </a>
+        <span class="nm">Prof. Otávio Carvalho</span>
+      </div>
+      <div class="hero">
+        <span class="eyebrow">Ferramenta gratuita do Prof. Otávio Carvalho</span>
+        <h1>Minha Nota no SiSU</h1>
+        <p class="lead">Lance suas notas do Enem e compare sua média com as notas de corte de todos os cursos do SiSU, com a parcial atualizada todo dia durante as inscrições.</p>
+        <p id="status-dados" class="status-dados">Carregando dados…</p>
+      </div>
     </div>
   </header>
 
@@ -52,6 +69,18 @@
       <ol id="lista" class="lista"></ol>
       <button id="mais" class="mais" hidden>Mostrar mais cursos</button>
     </section>
+
+    <section class="cta" aria-labelledby="t-cta">
+      <div class="cta-txt">
+        <span class="eyebrow">Mentoria Acelera ENEM</span>
+        <h2 id="t-cta">Quer chegar na nota de corte do seu curso?</h2>
+        <p>Um ano de acompanhamento com o Prof. Otávio Carvalho, professor de Matemática que ensina você a usar a TRI a seu favor: cronograma individual, mentoria ao vivo toda semana e simulados com nota TRI.</p>
+      </div>
+      <div class="cta-botoes">
+        <a class="btn" href="https://professorotavio.com.br/mntaceleraenem/">Conhecer a Mentoria</a>
+        <a class="btn ghost" href="https://api.whatsapp.com/send?phone=556299238135&amp;text=oi,%20tenho%20duvidas%20sobre%20a%20mentoria" rel="noopener">Tirar dúvidas no WhatsApp</a>
+      </div>
+    </section>
   </main>
 
   <dialog id="detalhe" class="detalhe">
@@ -59,10 +88,20 @@
     <div id="detalhe-corpo"></div>
   </dialog>
 
-  <footer class="wrap rodape">
-    <p>As notas de corte parciais mudam durante as inscrições e servem apenas como referência. Confirme sempre no
-      <a href="https://sisu.mec.gov.br" rel="noopener">site oficial do SiSU</a>. Dados de anos anteriores coletados da API pública do SiSU
-      (2024–2025 via <a href="https://github.com/maiakanegae/sisu-data" rel="noopener">maiakanegae/sisu-data</a>, licença MIT; 2026 a partir do arquivo de notas de corte do MEC, sem os pesos, que foram copiados de 2025). <a href="https://github.com/professorotaviocarvalho-sketch/sisu-notas" rel="noopener">Código-fonte</a>.</p>
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape-marca">
+        <a class="logo" href="https://professorotavio.com.br/mntaceleraenem/" aria-label="Mentoria Acelera ENEM">
+          <small>MENTORIA</small><b>ACELERA</b><small>ENEM</small>
+        </a>
+        <p>Uma ferramenta do <strong>Prof. Otávio Carvalho</strong> para os alunos da Mentoria Acelera ENEM e para todos os estudantes que vão disputar uma vaga no SiSU.</p>
+      </div>
+      <p class="aviso">As notas de corte parciais mudam durante as inscrições e servem apenas como referência. Confirme sempre no
+        <a href="https://sisu.mec.gov.br" rel="noopener">site oficial do SiSU</a>. Dados de anos anteriores coletados da API pública do SiSU
+        (2024–2025 via <a href="https://github.com/maiakanegae/sisu-data" rel="noopener">maiakanegae/sisu-data</a>, licença MIT; 2026 a partir do arquivo de notas de corte do MEC, sem os pesos, que foram copiados de 2025).
+        <a href="https://github.com/professorotaviocarvalho-sketch/sisu-notas" rel="noopener">Código-fonte</a>.</p>
+      <p class="copy">© Prof. Otávio Carvalho · <a href="https://professorotavio.com.br/mntaceleraenem/">professorotavio.com.br</a></p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
